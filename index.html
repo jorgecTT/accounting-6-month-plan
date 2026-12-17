@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Industry-specific accounting app: 6-month plan</title>
+<style>
+  :root {
+    --ink: #1d2330; --quiet: #5b6475; --line: #e3e6ec; --bg: #ffffff; --soft: #f6f7f9;
+    --accent: #1f6feb; --accent-soft: #e8f0fe; --good: #1a7f37; --good-soft: #e6f4ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e7eaf0; --quiet: #a3abba; --line: #2c3240; --bg: #141821; --soft: #1b202b;
+      --accent: #6ea8ff; --accent-soft: #1c2a44; --good: #57c27a; --good-soft: #17301f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink); background: var(--bg); }
+  header { padding: 28px 20px 12px; max-width: 980px; margin: 0 auto; }
+  header h1 { margin: 0 0 4px; font-size: 26px; line-height: 1.25; }
+  header p { margin: 0; color: var(--quiet); font-size: 14px; }
+  nav { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); z-index: 5; }
+  nav .tabs { max-width: 980px; margin: 0 auto; display: flex; gap: 4px; overflow-x: auto; padding: 0 12px; scrollbar-width: thin; }
+  nav button { flex: 0 0 auto; border: 0; background: none; color: var(--quiet); font: inherit; font-size: 14px;
+    padding: 12px 12px 10px; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; }
+  nav button:hover { color: var(--ink); }
+  nav button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+  nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  main { max-width: 980px; margin: 0 auto; padding: 8px 20px 60px; }
+  section[role="tabpanel"] { display: none; }
+  section[role="tabpanel"].active { display: block; }
+  h2 { font-size: 22px; margin: 24px 0 8px; }
+  h3 { font-size: 17px; margin: 22px 0 6px; }
+  .lead { font-size: 17px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 14.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { background: var(--soft); font-weight: 600; }
+  .scroll { overflow-x: auto; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 12px 0; background: var(--soft); }
+  .card.accent { border-color: var(--accent); background: var(--accent-soft); }
+  .card.good { border-color: var(--good); background: var(--good-soft); }
+  .pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+  .pill.alan { background: var(--good-soft); color: var(--good); }
+  .pill.both { background: var(--soft); color: var(--quiet); border: 1px solid var(--line); }
+  a { color: var(--accent); }
+  .muted { color: var(--quiet); font-size: 14px; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 3px 0; }
+  .timeline { display: grid; grid-template-columns: 110px repeat(6, 1fr); gap: 6px; margin: 16px 0 8px; font-size: 13.5px; min-width: 720px; }
+  .timeline .hd { color: var(--quiet); text-align: center; font-size: 12.5px; }
+  .timeline .phase { text-align: center; font-weight: 600; padding: 6px; border-radius: 8px; }
+  .timeline .p1 { grid-column: 2 / span 3; background: var(--accent-soft); color: var(--accent); }
+  .timeline .p2 { grid-column: 5 / span 3; background: var(--good-soft); color: var(--good); }
+  .timeline .lane { font-weight: 600; padding: 8px 0; }
+  .timeline .bar { border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; text-align: center; background: var(--bg); }
+  .timeline .key { border-color: var(--accent); border-width: 2px; font-weight: 600; }
+  .gate { display: flex; gap: 12px; align-items: flex-start; }
+  .gate .dia { flex: 0 0 auto; width: 14px; height: 14px; transform: rotate(45deg); background: var(--accent); margin-top: 6px; }
+  footer { max-width: 980px; margin: 0 auto; padding: 20px; color: var(--quiet); font-size: 13px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Industry-specific accounting app: 6-month plan</h1>
+  <p>Jorge &amp; Alan · Plan, not legal or tax advice · Last updated December 17, 2026</p>
+</header>
+
+<nav aria-label="Sections">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-overview" aria-controls="overview">Overview</button>
+    <button role="tab" id="t-timeline" aria-controls="timeline">Timeline</button>
+    <button role="tab" id="t-prototype" aria-controls="prototype">Months 1–3: Prototype</button>
+    <button role="tab" id="t-real" aria-controls="real">Months 4–6: Make it real</button>
+    <button role="tab" id="t-app" aria-controls="app">The app</button>
+    <button role="tab" id="t-research" aria-controls="research">Research</button>
+    <button role="tab" id="t-distribution" aria-controls="distribution">Distribution</button>
+    <button role="tab" id="t-budget" aria-controls="budget">Budget</button>
+    <button role="tab" id="t-company" aria-controls="company">Company &amp; laws</button>
+    <button role="tab" id="t-risks" aria-controls="risks">Risks &amp; decisions</button>
+    <button role="tab" id="t-glossary" aria-controls="glossary">Glossary</button>
+    <button role="tab" id="t-sources" aria-controls="sources">Sources</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- OVERVIEW -->
+<section id="overview" role="tabpanel" aria-labelledby="t-overview">
+  <h2>The plan on one page</h2>
+  <p class="lead">For the first 3 months we spend no money: we research real problems and build a working prototype of the app with fictional clients and fictional data. Only if the prototype convinces us and the people we show it to do we create the company and go live in months 4 to 6.</p>
+
+  <h3>The idea</h3>
+  <p>Small businesses keep their books in generic software like QuickBooks, in Excel or on paper. Generic tools don't speak the language of each industry, so owners and their accountants do a lot by hand. We offer accounting set up for the client's industry, in Spanish or English, with a phone app that makes the daily work almost effortless.</p>
+
+  <h3>First example</h3>
+  <p>Alan's example is an avocado farm in Homestead, Florida. It is a demanding first test (special tax forms, seasons, storm losses), but it is one example, not the whole business. The same app later serves other industries such as construction, landscaping, cleaning and restaurants.</p>
+
+  <div class="card accent">
+    <strong>Phase 1 · Months 1–3 · $0 · Prove it</strong>
+    <ul>
+      <li>Month 1: research real problems with real owners.</li>
+      <li>Month 2: build the prototype, app included, with fictional clients and data.</li>
+      <li>Month 3: polish, demo it to owners, accountants and anyone Alan wants, collect feedback.</li>
+    </ul>
+    Ends with a <strong>go/no-go</strong>: do we make it real?
+  </div>
+  <div class="card good">
+    <strong>Phase 2 · Months 4–6 · Make it real</strong>
+    <ul>
+      <li>Month 4: create the company (LLC, insurance, legal papers) and put money in.</li>
+      <li>Month 5: first real pilot clients and the app in test stores.</li>
+      <li>Month 6: first paying clients, app in the stores, second go/no-go.</li>
+    </ul>
+  </div>
+
+  <h3>Who does what</h3>
+  <p><span class="pill">Jorge</span> builds the prototype and the app. <span class="pill alan">Alan</span> leads research with owners, demos, contacts and the company setup. <span class="pill both">Both</span> make the go/no-go decisions.</p>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" role="tabpanel" aria-labelledby="t-timeline">
+  <h2>The 6 months at a glance</h2>
+  <p>Nothing costs money and no real client data is used until month 4.</p>
+  <div class="scroll">
+    <div class="timeline" role="table" aria-label="6-month timeline">
+      <div></div><div class="hd">Month 1</div><div class="hd">Month 2</div><div class="hd">Month 3</div><div class="hd">Month 4</div><div class="hd">Month 5</div><div class="hd">Month 6</div>
+      <div></div><div class="phase p1">Phase 1: prototype, $0</div><div class="phase p2">Phase 2: make it real</div>
+      <div class="lane">Research</div>
+      <div class="bar">Owner interviews</div><div class="bar">Test screens</div><div class="bar">Demos and feedback</div><div class="bar">Pilot feedback</div><div class="bar">Accountants</div><div class="bar">Pricing</div>
+      <div class="lane">App</div>
+      <div class="bar">Screens on paper</div><div class="bar key">Prototype + app</div><div class="bar">Demo version</div><div class="bar">Secure server</div><div class="bar">Test stores</div><div class="bar">App stores</div>
+      <div class="lane">Company</div>
+      <div></div><div></div><div class="bar key">Go/no-go 1</div><div class="bar">LLC, insurance</div><div class="bar">Pilots signed</div><div class="bar key">Go/no-go 2</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROTOTYPE -->
+<section id="prototype" role="tabpanel" aria-labelledby="t-prototype">
+  <h2>Months 1–3: research and prototype, with zero money</h2>
+  <p class="lead">By the end of month 3 we have a working app, on the phone and on the computer, filled with fictional clients, that we can show to anyone. It costs $0 because everything runs on free tools and fake data.</p>
+
+  <h3>Month 1: research real problems</h3>
+  <div class="scroll"><table>
+    <tr><th>Task</th><th>Owner</th><th>Done when</th></tr>
+    <tr><td>Interview 10 to 15 owners: 5 farms (the first example) and the rest from 2 or 3 other industries, using the questions below</td><td><span class="pill alan">Alan</span></td><td>Interviews written up, with their exact words</td></tr>
+    <tr><td>Try the competitors' free trials (QuickBooks, farm and industry apps) and note what is painful</td><td><span class="pill">Jorge</span></td><td>Pain list per product</td></tr>
+    <tr><td>Rank the top 10 problems by how often owners mention them</td><td><span class="pill both">Both</span></td><td>Ranked list agreed</td></tr>
+    <tr><td>Choose the first 2 industries for the prototype</td><td><span class="pill both">Both</span></td><td>Two industries chosen</td></tr>
+    <tr><td>Sketch the main app screens on paper or in a free design tool</td><td><span class="pill">Jorge</span></td><td>Screens shown to Alan and 3 owners</td></tr>
+  </table></div>
+
+  <h3>Interview questions (Spanish or English, about 20 minutes)</h3>
+  <ol>
+    <li>What does your business do, and how many people work in it?</li>
+    <li>How do you keep your books today: paper, Excel, QuickBooks, other software, or your accountant does it all?</li>
+    <li>How many hours a month does it take you?</li>
+    <li>What do you pay per year for software plus accountant?</li>
+    <li>What is the most annoying part: receipts, the bank, taxes, invoices, language or price?</li>
+    <li>Do you know your profit each month? How?</li>
+    <li>What does your accountant ask you for that is hard to get?</li>
+    <li>Phone, tablet or computer? Spanish or English?</li>
+    <li>What would make you switch from what you use now?</li>
+    <li>Would you look at a demo in 2 months and tell us what you think? (name and phone optional)</li>
+  </ol>
+  <p class="muted">Listen more than you talk, ask "why?" and "show me", never promise features.</p>
+
+  <h3>Month 2: build the prototype with fictional data</h3>
+  <div class="scroll"><table>
+    <tr><th>Task</th><th>Owner</th><th>Done when</th></tr>
+    <tr><td>Create 3 fictional clients with 12 months of made-up transactions (for example an avocado farm, a landscaping company and a restaurant) and their correct reports</td><td><span class="pill">Jorge</span></td><td>Expected numbers written down</td></tr>
+    <tr><td>Build the phone app prototype: snap a receipt, see the suggested category, approve with one tap, in Spanish or English</td><td><span class="pill">Jorge</span></td><td>Runs on Alan's phone</td></tr>
+    <tr><td>Build the web dashboard: monthly profit, costs, cash and the report for the accountant</td><td><span class="pill">Jorge</span></td><td>Shows the fictional clients' numbers correctly</td></tr>
+    <tr><td>Test that every fictional number matches the expected answer</td><td><span class="pill">Jorge</span></td><td>All tests pass</td></tr>
+    <tr><td>Alan uses the app for a week as if he were a client and lists everything confusing</td><td><span class="pill alan">Alan</span></td><td>List of fixes</td></tr>
+  </table></div>
+
+  <h3>Month 3: polish and demo</h3>
+  <div class="scroll"><table>
+    <tr><th>Task</th><th>Owner</th><th>Done when</th></tr>
+    <tr><td>Fix the issues from Alan's week and from the owners who saw the screens</td><td><span class="pill">Jorge</span></td><td>Fix list closed</td></tr>
+    <tr><td>Write a 10-minute demo script and record a short demo video</td><td><span class="pill both">Both</span></td><td>Video ready to send</td></tr>
+    <tr><td>Show the demo to the owners interviewed in month 1, to 3 accountants and to anyone Alan wants</td><td><span class="pill alan">Alan</span></td><td>15+ people have seen it</td></tr>
+    <tr><td>Ask each one: Would you use it? What is missing? Would you pay, and how much?</td><td><span class="pill alan">Alan</span></td><td>Answers written down</td></tr>
+    <tr><td>Collect names of owners who want to be pilot clients</td><td><span class="pill alan">Alan</span></td><td>3+ owners ready to pilot</td></tr>
+  </table></div>
+
+  <h3>Free tools for this phase</h3>
+  <ul>
+    <li>Jorge's laptop and free developer tools for building.</li>
+    <li>A free test server, with fictional data only.</li>
+    <li>A free app that lets us open the prototype on any iPhone or Android without the app stores.</li>
+    <li>A free design tool for the screens, and Google Forms or paper for interviews.</li>
+  </ul>
+
+  <h3>Go/no-go 1 (end of month 3)</h3>
+  <div class="gate"><span class="dia" aria-hidden="true"></span><div>
+    <p>We make it real only if:</p>
+    <ul>
+      <li>The app works smoothly on phones with the fictional clients.</li>
+      <li>At least 15 people saw the demo, and most say they would use it.</li>
+      <li>At least 3 owners agree to be pilot clients.</li>
+      <li>At least 1 accountant is interested in sending clients.</li>
+      <li>We both agree it is worth putting money in.</li>
+    </ul>
+    <p>If not: fix the weakest point, or stop. Either way we lost only time, not money.</p>
+  </div></div>
+</section>
+
+<!-- MAKE IT REAL -->
+<section id="real" role="tabpanel" aria-labelledby="t-real">
+  <h2>Months 4–6: make it real</h2>
+  <p class="lead">Once go/no-go 1 says yes, we create the company, put money in, and move from fictional clients to real ones.</p>
+
+  <h3>Month 4: company and secure setup</h3>
+  <div class="scroll"><table>
+    <tr><th>Task</th><th>Owner</th></tr>
+    <tr><td>Pick and check the name (Sunbiz, trademark, domain); no "CPA", "audit" or "bank" in it</td><td><span class="pill both">Both</span></td></tr>
+    <tr><td>Florida LLC, EIN, operating agreement, business bank account</td><td><span class="pill alan">Alan</span></td></tr>
+    <tr><td>City Business Tax Receipt and Miami-Dade Local Business Tax Receipt</td><td><span class="pill alan">Alan</span></td></tr>
+    <tr><td>E&amp;O and cyber insurance</td><td><span class="pill alan">Alan</span></td></tr>
+    <tr><td>Lawyer review: pilot contract, privacy policy, data-use and tax-data consent, terms</td><td><span class="pill both">Both</span></td></tr>
+    <tr><td>CPA advisor on board to review our industry setups</td><td><span class="pill alan">Alan</span></td></tr>
+    <tr><td>Written security plan (required by the FTC) and a paid secure server for real data</td><td><span class="pill">Jorge</span></td></tr>
+  </table></div>
+
+  <h3>Month 5: first real pilot clients</h3>
+  <div class="scroll"><table>
+    <tr><th>Task</th><th>Owner</th><th>Done when</th></tr>
+    <tr><td>Sign and onboard 1 to 3 pilot clients from the demo list (free during the pilot)</td><td><span class="pill alan">Alan</span></td><td>Data loaded on the secure server</td></tr>
+    <tr><td>Do their books with the app and deliver the monthly report in their language</td><td><span class="pill">Jorge</span></td><td>Reports delivered</td></tr>
+    <tr><td>Put the app in Apple TestFlight and Google's internal testing for the pilots</td><td><span class="pill">Jorge</span></td><td>Pilots use it daily</td></tr>
+    <tr><td>Log the hours we spend per client (this sets our price)</td><td><span class="pill both">Both</span></td><td>Hours log up to date</td></tr>
+    <tr><td>Meet 5 accountants and 1 association or chamber</td><td><span class="pill alan">Alan</span></td><td>1 accountant sends a client</td></tr>
+  </table></div>
+
+  <h3>Month 6: first paying clients</h3>
+  <div class="scroll"><table>
+    <tr><th>Task</th><th>Owner</th><th>Done when</th></tr>
+    <tr><td>Set prices from the hours log</td><td><span class="pill both">Both</span></td><td>Price list written</td></tr>
+    <tr><td>Move pilots to a founder price and sign 2 new clients</td><td><span class="pill alan">Alan</span></td><td>3+ paying clients</td></tr>
+    <tr><td>Publish the app in the App Store and Google Play</td><td><span class="pill">Jorge</span></td><td>Approved in both</td></tr>
+    <tr><td>Website in Spanish and English with testimonials and sign-up</td><td><span class="pill">Jorge</span></td><td>Site live</td></tr>
+  </table></div>
+
+  <h3>Go/no-go 2 (end of month 6)</h3>
+  <div class="gate"><span class="dia" aria-hidden="true"></span><div>
+    <ul>
+      <li>3 or more paying clients?</li>
+      <li>Do clients use the app and the report without us chasing them?</li>
+      <li>Are our hours per client going down?</li>
+      <li>Do accountants send us clients?</li>
+      <li>Revenue versus what we spent?</li>
+    </ul>
+    <p><strong>Go</strong> = add industry 3 and aim for 10 more clients. <strong>Adjust</strong> = fix the weakest number first. <strong>Stop</strong> = close with a small, known loss.</p>
+  </div></div>
+</section>
+
+<!-- APP -->
+<section id="app" role="tabpanel" aria-labelledby="t-app">
+  <h2>The app: why it is the key</h2>
+  <p class="lead">Owners are on the move, not at a desk: on the farm, the job site or in the kitchen. If the daily work fits in a few taps on the phone, they will actually keep their books up to date. That is what the prototype must prove.</p>
+
+  <h3>What each person sees</h3>
+  <div class="scroll"><table>
+    <tr><th>Who</th><th>Where</th><th>What they do</th></tr>
+    <tr><td>Business owner or staff</td><td>Phone app (iPhone and Android)</td><td>Snap a receipt; approve suggested categories with one tap; see this month's profit; works with bad signal</td></tr>
+    <tr><td>Business owner</td><td>Web dashboard</td><td>Monthly report, documents and open questions, in Spanish or English</td></tr>
+    <tr><td>The client's accountant</td><td>Accountant view</td><td>Download what they need for taxes; see the document behind every number</td></tr>
+    <tr><td>Us</td><td>Admin screen</td><td>Review suggestions, close each month with a checklist</td></tr>
+  </table></div>
+
+  <h3>Principles</h3>
+  <ul>
+    <li>Simple by default: the first screen answers "how am I doing this month?"</li>
+    <li>Set up for each industry from day one, so nobody starts from a blank page.</li>
+    <li>The app suggests, a person approves; nothing is final without a human check.</li>
+    <li>Spanish and English everywhere, chosen by each user.</li>
+    <li>Works with QuickBooks, so clients and accountants who use it change nothing.</li>
+    <li>"Your data is yours": clients can download everything at any time, even after cancelling.</li>
+  </ul>
+</section>
+
+<!-- RESEARCH -->
+<section id="research" role="tabpanel" aria-labelledby="t-research">
+  <h2>What the research says so far</h2>
+  <p class="lead">Half of small businesses use no accounting software, those that do mostly use QuickBooks, and owners lose 10+ hours a week on admin. Month 1 interviews confirm or correct this with real people.</p>
+
+  <h3>Market numbers</h3>
+  <ul>
+    <li>Only 53% of small business owners regularly use accounting software; 74% of those use QuickBooks (<a href="https://clutch.co/resources/why-small-businesses-lack-accounting-resources">Clutch, 2026</a>).</li>
+    <li>Owners spend about 12 hours a week in spreadsheets (<a href="https://www.xero.com/media-releases/spreadsheet-tax/">Xero, Dec 2026</a>); 57% of micro businesses spend 10+ hours a week on admin (<a href="https://www.freshbooks.com/press/releases/eraofthesoloprener">FreshBooks, 2026</a>).</li>
+    <li>QuickBooks costs about $38 to $275 a month (<a href="https://quickbooks.intuit.com/pricing/">Intuit</a>); an outsourced bookkeeper about $300 a month (<a href="https://www.nerdwallet.com/business/software/learn/bookkeeping-pricing">NerdWallet</a>).</li>
+    <li>Latino-owned businesses were over 55% of new firms in Florida and California, and their AI use doubled since 2024 (<a href="https://news.stanford.edu/stories/2026/04/latino-business-owners-ai-vc-inflation-report">Stanford, 2026</a>).</li>
+    <li>82% of farms have a smartphone but only 68% a computer (<a href="https://esmis.nal.usda.gov/sites/default/release-files/h128nd689/bv73dz25x/n8711q81s/fmpc0825.pdf">USDA, 2025</a>), one reason the app comes first.</li>
+    <li>CPA exam candidates fell from 103,609 (2010) to 74,175 (2024) (<a href="https://www.cfo.com/news/new-aicpa-data-signals-serious-issues-in-the-cpa-pipeline-150-hour-requirement-audit-big-four-pe-/804085/">CFO.com</a>): accountants are overloaded and welcome help.</li>
+    <li>Miami-Dade has 2,664 farms (<a href="https://data.nass.usda.gov/Publications/AgCensus/2022/Online_Resources/County_Profiles/Florida/cp12086.pdf">USDA Census 2022</a>); about 42% of Southeast Florida farmers are of Hispanic origin (<a href="https://metropolitan.fiu.edu/research/_assets/infographics/2024-soflo-agricultural-overview-infographic.pdf">FIU</a>).</li>
+  </ul>
+
+  <h3>What owners and accountants complain about</h3>
+  <p class="muted">From forums (Reddit, AgTalk, Hacker News), review sites and university extension guides.</p>
+  <ol>
+    <li>Typing the same information twice, in two different apps.</li>
+    <li>Year-end chaos: sorting a year of receipts right before taxes.</li>
+    <li>Generic software that doesn't fit their industry.</li>
+    <li>Price and constant price increases.</li>
+    <li>Automatic categorization that gets things wrong.</li>
+    <li>Paying forever just to keep access to their own old data.</li>
+    <li>Bad internet in the field.</li>
+    <li>Weak support, especially in Spanish.</li>
+  </ol>
+
+  <h3>What to look for in month 1</h3>
+  <ul>
+    <li>Which of these problems owners mention first, without being prompted.</li>
+    <li>How much they pay today, in money and hours.</li>
+    <li>Who decides: the owner, a spouse, the accountant?</li>
+    <li>Which industries in our area have the most Spanish-speaking owners and the most pain.</li>
+  </ul>
+</section>
+
+<!-- DISTRIBUTION -->
+<section id="distribution" role="tabpanel" aria-labelledby="t-distribution">
+  <h2>Distribution: how we find and sign clients</h2>
+  <p class="lead">Our main channel is accountants, the way QuickBooks grew: one accountant who trusts us can bring 5 to 20 clients.</p>
+  <div class="scroll"><table>
+    <tr><th>Channel</th><th>How it works</th><th>From</th></tr>
+    <tr><td>Demo list from research</td><td>Owners interviewed in month 1 see the demo in month 3; the interested ones become pilots</td><td>Month 3</td></tr>
+    <tr><td>Accountants and tax preparers</td><td>Free setup for their small clients; clean books save them hours; we never compete for their tax work</td><td>Month 3 (demo), month 5 (clients)</td></tr>
+    <tr><td>Word of mouth and referrals</td><td>Each happy pilot introduces 2 owners; later a free month per referral</td><td>Month 5</td></tr>
+    <tr><td>Associations and chambers</td><td>Short talks at Hispanic chambers of commerce, Farm Bureau, industry groups, extension offices</td><td>Month 5</td></tr>
+    <tr><td>WhatsApp</td><td>Business number and short demo videos in Spanish</td><td>Month 3</td></tr>
+    <tr><td>Website and Google profile</td><td>Pages per industry in both languages, testimonials, sign-up</td><td>Month 6</td></tr>
+  </table></div>
+  <div class="card"><strong>Our message in one line:</strong> "Accounting set up for your industry, in your language, right on your phone, with a real person to help."</div>
+  <p class="muted">We never promise to avoid audits, never call ourselves CPAs and never claim the app makes no mistakes.</p>
+</section>
+
+<!-- BUDGET -->
+<section id="budget" role="tabpanel" aria-labelledby="t-budget">
+  <h2>Budget</h2>
+  <p class="lead">Months 1–3 cost $0. Months 4–6 cost roughly $2,000 to $5,000, mostly insurance and advisors.</p>
+  <div class="scroll"><table>
+    <tr><th>Item</th><th>Cost</th><th>When</th></tr>
+    <tr><td>Prototype, fictional data, free test server, free design and testing tools</td><td>$0</td><td>Months 1–3</td></tr>
+    <tr><td>Florida LLC</td><td>$125 once, then $138.75 a year (due May 1)</td><td>Month 4</td></tr>
+    <tr><td>City and county business tax receipts</td><td>Small yearly fees (to quote)</td><td>Month 4</td></tr>
+    <tr><td>Lawyer (operating agreement, contracts, privacy)</td><td>To quote; a few hours</td><td>Month 4</td></tr>
+    <tr><td>CPA advisor</td><td>To quote; hourly or a small share</td><td>Month 4</td></tr>
+    <tr><td>E&amp;O and cyber insurance</td><td>To quote</td><td>Month 4</td></tr>
+    <tr><td>Secure server for real data</td><td>About $25 to $50 a month</td><td>Month 4 on</td></tr>
+    <tr><td>Domain, business email, website</td><td>About $15 to $50 a month</td><td>Month 4 on</td></tr>
+    <tr><td>App stores</td><td>Apple $99 a year, Google $25 once</td><td>Month 5</td></tr>
+    <tr><td>AI usage</td><td>A few dollars a month per client</td><td>Month 5 on</td></tr>
+  </table></div>
+  <h3>How we will charge (decided in month 6)</h3>
+  <div class="scroll"><table>
+    <tr><th>Plan</th><th>Price per month</th><th>For whom</th></tr>
+    <tr><td>App only</td><td>About $25 to $49</td><td>Owners who do their own books; cheaper than QuickBooks Essentials (about $75)</td></tr>
+    <tr><td>App plus our bookkeeping</td><td>About $150 to $400</td><td>Owners who want us to do it</td></tr>
+    <tr><td>Accountant plan</td><td>Per client per month</td><td>Accounting firms running many clients on the app</td></tr>
+  </table></div>
+</section>
+
+<!-- COMPANY -->
+<section id="company" role="tabpanel" aria-labelledby="t-company">
+  <h2>Company and laws (month 4)</h2>
+  <p class="lead">A Florida LLC is the starting point. Bookkeeping needs no license in Florida, but these rules apply once we handle real client data.</p>
+  <div class="scroll"><table>
+    <tr><th>Level</th><th>Rule</th><th>What it means for us</th></tr>
+    <tr><td>Federal</td><td><a href="https://www.ftc.gov/business-guidance/resources/safeguards-rule-what-your-business-needs-know">FTC Safeguards Rule</a></td><td>Written security plan, one responsible person, second-step login, encryption, incident plan; report breaches of 500+ people within 30 days</td></tr>
+    <tr><td>Federal</td><td><a href="https://www.irs.gov/node/3756">IRS §7216</a></td><td>Written client consent before using tax information for anything beyond preparing it; never for marketing</td></tr>
+    <tr><td>Federal</td><td><a href="https://www.irs.gov/tax-professionals/ptin-requirements-for-tax-return-preparers">PTIN</a></td><td>We prepare the numbers; the client's CPA signs and files the returns</td></tr>
+    <tr><td>Federal</td><td>ADA website accessibility</td><td>Build the site and app accessible; Florida has many of these lawsuits (<a href="https://www.accessibilitychecker.org/blog/ada-website-lawsuits-by-state/">source</a>)</td></tr>
+    <tr><td>Federal</td><td><a href="https://www.fincen.gov/system/files/2026-08/BOIFinalRuleforFR.pdf">BOI report</a></td><td>Eliminated for US companies in 2026; nothing to file</td></tr>
+    <tr><td>Florida</td><td><a href="https://flsenate.gov/Laws/Statutes/2024/Chapter473/All">Chapter 473</a></td><td>Never use "CPA" or "audit" in our name or ads</td></tr>
+    <tr><td>Florida</td><td><a href="https://www.flsenate.gov/Laws/Statutes/2025/501.171">§501.171</a></td><td>After a breach: notify people within 30 days, the Attorney General if 500+, our client within 10 days</td></tr>
+    <tr><td>Florida</td><td><a href="https://fpf.org/blog/shining-a-light-on-the-florida-digital-bill-of-rights/">Digital Bill of Rights</a></td><td>Never sell sensitive data (we never sell any data)</td></tr>
+    <tr><td>Florida</td><td>Sales tax</td><td>Online software subscriptions generally not taxed (<a href="https://floridarevenue.com/TaxLaw/Documents/26A-013.pdf">FL DOR</a>)</td></tr>
+    <tr><td>Local</td><td><a href="https://www.miamidade.gov/taxcollector/local-business-tax.asp">Miami-Dade</a> and city receipts</td><td>Both needed if we are inside a city; a home office may need zoning approval</td></tr>
+  </table></div>
+  <h3>Company type</h3>
+  <p>Start as a two-member Florida LLC (<a href="https://dos.fl.gov/sunbiz/forms/fees/llc-fees/">Sunbiz</a>). Consider S-corp tax status once profits are steady, and a C-corp only if we raise investment (Florida corporate tax is 5.5% above $50,000, <a href="https://taxfoundation.org/state-tax-index/states/florida/corporate-taxes/">Tax Foundation</a>). Florida has no state personal income tax.</p>
+</section>
+
+<!-- RISKS -->
+<section id="risks" role="tabpanel" aria-labelledby="t-risks">
+  <h2>Risks and decisions</h2>
+  <div class="scroll"><table>
+    <tr><th>Risk</th><th>What we do about it</th></tr>
+    <tr><td>The prototype doesn't convince people</td><td>We find out in month 3 having spent $0; fix or stop</td></tr>
+    <tr><td>An accounting mistake reaches a client's taxes</td><td>A person reviews every month; a CPA reviews our setups; the client's CPA signs; insurance</td></tr>
+    <tr><td>A data breach</td><td>No real data before month 4; then a security plan, encryption, second-step login, cyber insurance</td></tr>
+    <tr><td>Too much work for two people</td><td>No more than 3 pilots before month 6; automate what the hours log shows</td></tr>
+    <tr><td>Big competitors</td><td>Stay local, bilingual and phone-first; work with accountants, not against them</td></tr>
+    <tr><td>Partners disagree</td><td>Agree roles and how we decide before month 4</td></tr>
+  </table></div>
+  <h3>To decide in our first meeting</h3>
+  <ul>
+    <li>Roles and weekly hours for each of us during the prototype</li>
+    <li>Which 2 or 3 industries to interview besides farms</li>
+    <li>Who Alan wants to show the demo to in month 3</li>
+    <li>Day and time of our weekly 30-minute check-in</li>
+  </ul>
+</section>
+
+<!-- GLOSSARY -->
+<section id="glossary" role="tabpanel" aria-labelledby="t-glossary">
+  <h2>Glossary</h2>
+  <div class="scroll"><table>
+    <tr><th>Word</th><th>Meaning</th></tr>
+    <tr><td>Prototype</td><td>A working early version of the app, used to test and demo the idea before spending money.</td></tr>
+    <tr><td>Fictional data</td><td>Made-up clients and transactions, so we can build and demo without touching anyone's real information.</td></tr>
+    <tr><td>Bookkeeping</td><td>Recording every dollar in and out, in the right category, every month.</td></tr>
+    <tr><td>CPA</td><td>Certified Public Accountant: licensed, signs tax returns and audits. We are not CPAs.</td></tr>
+    <tr><td>Chart of accounts</td><td>The list of categories money goes into. Each industry needs its own.</td></tr>
+    <tr><td>Reconciliation</td><td>Checking the books against the bank statement so every line matches.</td></tr>
+    <tr><td>P&amp;L</td><td>Profit and loss: money in minus money out for a period.</td></tr>
+    <tr><td>Pilot</td><td>A free trial with real clients in exchange for feedback.</td></tr>
+    <tr><td>TestFlight</td><td>Apple's way to install a test version of an app before it is in the App Store.</td></tr>
+    <tr><td>Go/no-go</td><td>A planned meeting where we decide to continue, adjust or stop, based on results.</td></tr>
+    <tr><td>E&amp;O insurance</td><td>Covers us if a mistake of ours costs a client money.</td></tr>
+  </table></div>
+</section>
+
+<!-- SOURCES -->
+<section id="sources" role="tabpanel" aria-labelledby="t-sources">
+  <h2>Sources</h2>
+  <h3>Market and surveys</h3>
+  <ul>
+    <li><a href="https://clutch.co/resources/why-small-businesses-lack-accounting-resources">Clutch, small business accounting (2026)</a></li>
+    <li><a href="https://www.xero.com/media-releases/spreadsheet-tax/">Xero, Spreadsheet Tax (Dec 2026)</a></li>
+    <li><a href="https://www.freshbooks.com/press/releases/eraofthesoloprener">FreshBooks, solopreneurs (2026)</a></li>
+    <li><a href="https://news.stanford.edu/stories/2026/04/latino-business-owners-ai-vc-inflation-report">Stanford, Latino business owners (2026)</a></li>
+    <li><a href="https://esmis.nal.usda.gov/sites/default/release-files/h128nd689/bv73dz25x/n8711q81s/fmpc0825.pdf">USDA NASS, farm computer usage (2025)</a></li>
+    <li><a href="https://www.cfo.com/news/new-aicpa-data-signals-serious-issues-in-the-cpa-pipeline-150-hour-requirement-audit-big-four-pe-/804085/">CFO.com, CPA pipeline</a></li>
+    <li><a href="https://www.nerdwallet.com/business/software/learn/bookkeeping-pricing">NerdWallet, bookkeeping prices (2026)</a></li>
+    <li><a href="https://quickbooks.intuit.com/pricing/">Intuit, QuickBooks pricing</a></li>
+    <li><a href="https://data.nass.usda.gov/Publications/AgCensus/2022/Online_Resources/County_Profiles/Florida/cp12086.pdf">USDA Census of Agriculture, Miami-Dade (2022)</a></li>
+    <li><a href="https://metropolitan.fiu.edu/research/_assets/infographics/2024-soflo-agricultural-overview-infographic.pdf">FIU, South Florida agriculture</a></li>
+  </ul>
+  <h3>Company and laws</h3>
+  <ul>
+    <li><a href="https://dos.fl.gov/sunbiz/forms/fees/llc-fees/">Sunbiz, LLC fees</a> · <a href="https://search.sunbiz.org/Inquiry/CorporationSearch/ByName">Sunbiz name search</a> · <a href="https://www.uspto.gov/trademarks/search">USPTO trademark search</a></li>
+    <li><a href="https://www.miamidade.gov/taxcollector/local-business-tax.asp">Miami-Dade Local Business Tax</a> · <a href="https://www.homesteadfl.gov/171/Business-Tax-Receipt-Application">Homestead Business Tax Receipt</a></li>
+    <li><a href="https://www.ftc.gov/business-guidance/resources/safeguards-rule-what-your-business-needs-know">FTC Safeguards Rule</a> · <a href="https://www.irs.gov/node/3756">IRS §7216</a> · <a href="https://www.irs.gov/tax-professionals/ptin-requirements-for-tax-return-preparers">IRS PTIN</a></li>
+    <li><a href="https://flsenate.gov/Laws/Statutes/2024/Chapter473/All">Florida Chapter 473</a> · <a href="https://www.flsenate.gov/Laws/Statutes/2025/501.171">Florida §501.171</a> · <a href="https://floridarevenue.com/TaxLaw/Documents/26A-013.pdf">FL DOR TAA 26A-013</a></li>
+    <li><a href="https://taxfoundation.org/state-tax-index/states/florida/corporate-taxes/">Tax Foundation, Florida corporate tax</a> · <a href="https://www.fincen.gov/system/files/2026-08/BOIFinalRuleforFR.pdf">FinCEN BOI rule (2026)</a></li>
+  </ul>
+</section>
+
+</main>
+<footer>This plan is not legal or tax advice. Company, tax and data questions are confirmed with a lawyer and a CPA.</footer>
+
+<script>
+(function () {
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+  function show(id, focus) {
+    const target = panels.find(p => p.id === id) ? id : 'overview';
+    tabs.forEach(t => {
+      const on = t.getAttribute('aria-controls') === target;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+      if (on) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
+    panels.forEach(p => p.classList.toggle('active', p.id === target));
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { history.replaceState(null, '', '#' + t.getAttribute('aria-controls')); show(t.getAttribute('aria-controls')); window.scrollTo(0, 0); });
+    t.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      history.replaceState(null, '', '#' + next.getAttribute('aria-controls'));
+      show(next.getAttribute('aria-controls'), true);
+    });
+  });
+  window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
